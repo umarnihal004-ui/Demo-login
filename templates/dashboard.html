@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard — Welcome to your secure account dashboard.">
+    <title>Dashboard — Secure Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <div class="dashboard-card">
+
+            <!-- ===== Avatar ===== -->
+            <div class="dashboard-avatar">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+
+            <!-- ===== Welcome ===== -->
+            <h1>Welcome, <span>{{ name }}</span></h1>
+            <p class="dashboard-subtitle">You are securely logged in to your account.</p>
+
+            <!-- ===== Info Cards ===== -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-label">Username</div>
+                    <div class="info-card-value">{{ username }}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Email</div>
+                    <div class="info-card-value info-card-email">{{ email }}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Status</div>
+                    <div class="info-card-value">
+                        <span class="status-badge">
+                            <span class="status-dot"></span>
+                            Active
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Logout Button ===== -->
+            <a href="{{ url_for('logout') }}" class="btn-logout" id="logout-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Logout
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
